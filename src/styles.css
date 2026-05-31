@@ -617,6 +617,50 @@ dd { margin: 0; }
   background: rgba(230, 57, 70, 0.15);
 }
 
+.issues-grid .issue-marker--plaster {
+  width: 64px;
+  height: 26px;
+  border-color: rgba(107, 63, 42, 0.18);
+  background:
+    radial-gradient(circle, rgba(107, 63, 42, 0.28) 0 1px, transparent 1.6px) 8px 7px / 9px 6px,
+    linear-gradient(90deg, #f7d9c8 0 22%, #fff7ef 22% 78%, #f1c8b4 78%);
+  box-shadow: 0 10px 20px rgba(107, 63, 42, 0.1);
+}
+
+.issues-grid .issue-marker--plaster::before,
+.issues-grid .issue-marker--plaster::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: rgba(107, 63, 42, 0.14);
+}
+
+.issues-grid .issue-marker--plaster::before {
+  left: 22px;
+}
+
+.issues-grid .issue-marker--plaster::after {
+  right: 22px;
+}
+
+.issues-grid .issue-marker--plaster i {
+  inset: 5px 24px;
+  border: 1px solid rgba(107, 63, 42, 0.12);
+  background:
+    radial-gradient(circle, rgba(230, 57, 70, 0.2) 0 1px, transparent 1.5px) 3px 3px / 7px 6px,
+    rgba(255, 255, 255, 0.62);
+}
+
+.issues-grid article:nth-child(2) .issue-marker--plaster {
+  transform: rotate(4deg);
+}
+
+.issues-grid article:nth-child(3) .issue-marker--plaster {
+  transform: rotate(-2deg);
+}
+
 .rx-card,
 .note-card {
   display: flex;

@@ -55,7 +55,7 @@ const issueCards = issues
   .map(
     (issue) => `
       <article data-reveal>
-        <span class="issue-marker" aria-hidden="true"><i></i></span>
+        <span class="issue-marker issue-marker--plaster" aria-hidden="true"><i></i></span>
         <h3>${issue.title}</h3>
         <p>${issue.copy}</p>
       </article>
