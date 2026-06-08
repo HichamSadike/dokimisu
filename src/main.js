@@ -4,24 +4,21 @@ const WHATSAPP_NUMBER = '31637322781';
 const WHATSAPP_TEXT = encodeURIComponent('Hi Dokimisu, ik wil graag tiramisu bestellen.');
 const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_TEXT}`;
 
-const ASSET_VERSION = 'visual-refresh-2026-05-15-r2';
+const ASSET_VERSION = 'website-feedback-2026-05-31';
 const heroImage = `/assets/tiramisu-cup.jpg?v=${ASSET_VERSION}`;
 const sliceImage = `/assets/cocoa-closeup.jpg?v=${ASSET_VERSION}`;
 const packagingImage = `/assets/takeaway-packaging.jpg?v=${ASSET_VERSION}`;
 
 const issues = [
   {
-    number: '01',
     title: 'Industrial sweetness fatigue',
     copy: 'Your palate has seen too much supermarket theatre. It needs calm cream, proper coffee, and a cleaner chart.',
   },
   {
-    number: '02',
-    title: 'Weekend dessert deficiency',
-    copy: 'Friday arrives. The fridge is emotionally unprepared. This is preventable with early intervention.',
+    title: 'Weekday planning deficiency',
+    copy: 'Order during the week so the weekend tray can be layered fresh, chilled properly, and delivered without panic.',
   },
   {
-    number: '03',
     title: 'Unsupervised spoon behavior',
     copy: 'When tiramisu lacks structure, people panic. Dokimisu provides measured trays and elegant consequences.',
   },
@@ -58,7 +55,7 @@ const issueCards = issues
   .map(
     (issue) => `
       <article data-reveal>
-        <span>${issue.number}</span>
+        <span class="issue-marker issue-marker--plaster" aria-hidden="true"><i></i></span>
         <h3>${issue.title}</h3>
         <p>${issue.copy}</p>
       </article>
@@ -102,12 +99,20 @@ const reviewCards = reviews
 
 const app = document.querySelector('#app');
 
+const brandLogo = `
+  <span class="brand__mark" aria-hidden="true">
+    <span class="brand__sieve"></span>
+    <span class="brand__dust brand__dust--one"></span>
+    <span class="brand__dust brand__dust--two"></span>
+    <span class="brand__dust brand__dust--three"></span>
+    <span class="brand__dust brand__dust--four"></span>
+  </span>
+  <span class="brand__word">Dokimisu</span>
+`;
+
 app.innerHTML = `
   <header class="site-header" aria-label="Dokimisu header">
-    <a class="brand" href="#top" aria-label="Dokimisu home">
-      <span class="brand__cross">+</span>
-      <span>Dokimisu</span>
-    </a>
+    <a class="brand" href="#top" aria-label="Dokimisu home">${brandLogo}</a>
     <nav aria-label="Primary navigation">
       <a href="#diagnosis">Diagnosis</a>
       <a href="#menu">Menu</a>
@@ -120,15 +125,15 @@ app.innerHTML = `
     <section class="hero section-grid" aria-labelledby="hero-title">
       <div class="hero__copy" data-reveal>
         <p class="micro-label">weekend tiramisu clinic</p>
-        <h1 id="hero-title">Clinical precision. Dessert-level compassion.</h1>
-        <p class="hero__tagline">Small-batch tiramisu prescribed every weekend by one actual doctor. Calm design, warm trays, and zero dessert drama.</p>
+        <h1 id="hero-title">Premium tiramisu. Doctor's wink.</h1>
+        <p class="hero__tagline">Order during the week; every tray is made fresh and delivered or picked up on weekends. Calm design, warm layers, and just enough clinic humour.</p>
         <div class="hero__actions">
           <a class="whatsapp-button" href="${whatsappUrl}" target="_blank" rel="noreferrer">Bestel via WhatsApp</a>
           <a class="ghost-button" href="#menu">Bekijk het menu</a>
         </div>
         <ul class="hero__facts" aria-label="Clinic facts">
-          <li><span>Clinic hours</span><strong>Fri–Sun</strong></li>
-          <li><span>Batch style</span><strong>Small & chilled</strong></li>
+          <li><span>Order window</span><strong>Weekdays</strong></li>
+          <li><span>Made fresh</span><strong>Weekends</strong></li>
           <li><span>Pickup / delivery</span><strong>By intake</strong></li>
         </ul>
       </div>
@@ -137,36 +142,51 @@ app.innerHTML = `
         <figure class="photo-card photo-card--portrait" data-parallax="0.09">
           <img src="${heroImage}" alt="Editorial Dokimisu tiramisu cup with cocoa topping" width="1024" height="1536" fetchpriority="high" decoding="async" />
         </figure>
-        <aside class="intake-card" aria-label="Patient intake card" data-reveal>
+        <aside class="intake-card" aria-label="Weekend treatment plan" data-reveal>
           <div class="intake-card__head">
-            <span>Patient intake</span>
+            <span>Weekend treatment plan</span>
             <span>dok-01</span>
           </div>
+          <div class="intake-card__visual" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
           <dl>
-            <div><dt>Complaint</dt><dd>Craving, recurring</dd></div>
-            <div><dt>Severity</dt><dd>Weekend acute</dd></div>
-            <div><dt>Recommended</dt><dd>Tiramisu, chilled</dd></div>
-            <div><dt>Availability</dt><dd>Fri–Sun, limited trays</dd></div>
+            <div><dt>Order</dt><dd>During weekdays</dd></div>
+            <div><dt>Layered</dt><dd>Fresh in the weekend</dd></div>
+            <div><dt>Handover</dt><dd>Pickup or delivery by intake</dd></div>
+            <div><dt>Batch</dt><dd>Limited, chilled, generous</dd></div>
           </dl>
-          <p>Self-diagnosis accepted. Spoon not included.</p>
+          <p>A softer intake card: less paperwork, more cocoa, same tiny medical wink.</p>
         </aside>
-        <div class="floating-note" data-reveal>
-          <span class="micro-label">new warmth, same clinic</span>
-          <p>Minimal on the outside. Ridiculously comforting underneath.</p>
-        </div>
       </div>
     </section>
 
     <section class="ticker" aria-label="Brand phrases">
       <div class="ticker__track">
-        <span>small batch medicine</span>
-        <span>zero gimmicks</span>
-        <span>doctor supervised dessert</span>
+        <span>fresh made tiramisu</span>
+        <span>orders are taken during weekdays and made in weekends!</span>
         <span>weekend only</span>
         <span>cold chain emotionally respected</span>
-        <span>small batch medicine</span>
-        <span>zero gimmicks</span>
-        <span>doctor supervised dessert</span>
+        <span>fresh made tiramisu</span>
+        <span>orders are taken during weekdays and made in weekends!</span>
+      </div>
+    </section>
+
+    <section class="section-block warmth-section" aria-labelledby="warmth-title">
+      <div class="section-heading" data-reveal>
+        <p class="micro-label">new warmth, same clinic</p>
+        <h2 id="warmth-title">Minimal outside. Ridiculously comforting underneath.</h2>
+      </div>
+      <div class="warmth-grid">
+        <article class="warmth-card" data-reveal>
+          <span class="issue-marker" aria-hidden="true"><i></i></span>
+          <h3>Warmer brand, cleaner layout</h3>
+          <p>The clinic idea stays, but it now has breathing room: softer cards, cocoa details, and no random overlap with the tiramisu photo.</p>
+        </article>
+        <article class="warmth-card warmth-card--accent" data-reveal>
+          <p class="micro-label">ordering rhythm</p>
+          <p>First order during the week. Dokimisu makes and delivers the weekend batches fresh, chilled, and intentionally limited.</p>
+        </article>
       </div>
     </section>
 
@@ -191,15 +211,15 @@ app.innerHTML = `
       </div>
       <div class="menu-spotlight">
         <div class="menu-copy" data-reveal>
-          <p class="menu-copy__lead">Freshly layered every weekend in limited runs, with enough softness to feel generous and enough structure to survive a car ride without becoming dessert soup.</p>
+          <p class="menu-copy__lead">Fresh made Tiramisu in limited weekend runs, with enough softness to feel generous and enough structure to survive a car ride without becoming dessert soup.</p>
           <div class="menu-points">
             <div>
-              <span>Made weekly</span>
-              <strong>Not warehouse-aged</strong>
+              <span>Order</span>
+              <strong>During weekdays</strong>
             </div>
             <div>
-              <span>Texture</span>
-              <strong>Cloudlike, not chaotic</strong>
+              <span>Made</span>
+              <strong>Fresh in weekends</strong>
             </div>
             <div>
               <span>Clinic policy</span>
@@ -225,7 +245,7 @@ app.innerHTML = `
           <div>
             <p class="micro-label">sole practitioner</p>
             <h3>Dr. Dokimisu</h3>
-            <p>Actual doctor. Dessert minimalist. Believes mascarpone deserves a treatment plan, not a mood board.</p>
+            <p>Dessert minimalist with a doctor's wink. Believes mascarpone deserves a treatment plan, not a mood board.</p>
           </div>
           <table>
             <tbody>
@@ -255,7 +275,7 @@ app.innerHTML = `
       <div class="final-cta__copy" data-reveal>
         <p class="micro-label">intake open</p>
         <h2 id="cta-title">Your weekend condition is treatable.</h2>
-        <p>Send your symptoms on WhatsApp and Dokimisu replies with current availability, pickup options, and the most appropriate level of intervention.</p>
+        <p>Send your symptoms on WhatsApp during the week and Dokimisu replies with current weekend availability, pickup options, and the most appropriate level of intervention.</p>
         <a class="whatsapp-button" href="${whatsappUrl}" target="_blank" rel="noreferrer">Reserve your tray</a>
       </div>
       <figure class="photo-card photo-card--landscape final-cta__media" data-reveal data-parallax="0.04">
@@ -265,10 +285,7 @@ app.innerHTML = `
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="#top" aria-label="Dokimisu home">
-      <span class="brand__cross">+</span>
-      <span>Dokimisu</span>
-    </a>
+    <a class="brand" href="#top" aria-label="Dokimisu home">${brandLogo}</a>
     <nav aria-label="Footer navigation">
       <a href="#diagnosis">Diagnosis</a>
       <a href="#menu">Menu</a>
